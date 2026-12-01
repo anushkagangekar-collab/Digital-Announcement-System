@@ -1,0 +1,34 @@
+
+{% extends 'base.html' %}
+
+{% block title %}My Profile{% endblock %}
+
+{% block content %}
+
+<div class="profile-card">
+
+    <div class="avatar">👤</div>
+
+    <h1>{{ user.get_full_name|default:user.username }}</h1>
+
+    <p class="muted">{{ role|title }}</p>
+
+    <div class="profile-details">
+
+        <p><b>Name:</b> {{ user.first_name }}</p>
+
+        <p><b>Username:</b> {{ user.username }}</p>
+
+        <p><b>Email:</b> {{ user.email|default:"Not added" }}</p>
+
+        <p><b>Department:</b> {{ profile_obj.department|default:"Not assigned" }}</p>
+
+        <p><b>Phone:</b> {{ profile_obj.phone|default:"Not added" }}</p>
+
+        <p><b>Role:</b> {{ profile_obj.get_role_display }}</p>
+
+    </div>
+
+</div>
+
+{% endblock %}

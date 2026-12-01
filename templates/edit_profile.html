@@ -1,0 +1,62 @@
+
+{% extends 'base.html' %}
+
+{% block title %}Edit Profile{% endblock %}
+
+{% block content %}
+
+<div class="form-panel">
+
+    <h1>👤 Edit My Profile</h1>
+
+    <p class="muted">
+        Update your personal information
+    </p>
+
+    <form method="POST">
+        {% csrf_token %}
+
+        <h3>Personal Information</h3>
+
+        {% for field in user_form %}
+            <div class="field">
+                <label>{{ field.label }}</label>
+                {{ field }}
+
+                {% if field.errors %}
+                    <small class="error">
+                        {{ field.errors }}
+                    </small>
+                {% endif %}
+            </div>
+        {% endfor %}
+
+        <h3>Additional Information</h3>
+
+        {% for field in profile_form %}
+            <div class="field">
+                <label>{{ field.label }}</label>
+                {{ field }}
+
+                {% if field.errors %}
+                    <small class="error">
+                        {{ field.errors }}
+                    </small>
+                {% endif %}
+            </div>
+        {% endfor %}
+
+        <button type="submit" class="btn">
+            💾 Save Changes
+        </button>
+
+        <a href="{% url 'profile' %}"
+           class="btn secondary">
+            Cancel
+        </a>
+
+    </form>
+
+</div>
+
+{% endblock %}

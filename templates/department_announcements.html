@@ -1,0 +1,8 @@
+{% extends 'base.html' %}
+{% block title %}
+Department Announcements
+{% endblock %}
+{% block content %}
+<div class="panel">
+    <h1>🏛️ {{ department.name }} Announcements</h1>
+    {% for item in announcements %}<div class="announcement-row"><div class="date-box">{{ item.created_at|date:"d" }}<small>{{ item.created_at|date:"M" }}</small></div><div class="announcement-info"><b>{{ item.title }}</b><p>Priority: <span class="priority {{ item.priority|lower }}">{{ item.priority }}</span></p></div><a class="btn small" href="{% url 'announcement_detail' item.pk %}">View Details →</a></div>{% empty %}<p>No notices for this department.</p>{% endfor %}</div>{% endblock %}

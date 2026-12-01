@@ -1,0 +1,38 @@
+{% extends 'base.html' %}
+{% block title %}Announcement Details{% endblock %}
+{% block content %}
+<div class="panel detail-panel">
+    <span class="priority {{ item.priority|lower }}">
+        {{ item.priority }} Priority</span>
+        <h1>{{ item.title }}</h1>
+        <p class="muted">Department: {{ item.department.name }} | Posted: {{ item.created_at|date:"d M Y, h:i A" }}</p>
+        <hr>
+        <p class="description">{{ item.description|linebreaksbr }}</p>
+        {% if item.attachment %}
+            <p><a href="{{ item.attachment.url }}">Download attachment</a></p>
+        {% endif %}
+        {% if role == "ADMIN" or role == "STAFF" %}
+         
+        <hr>
+
+        <h3>Announcement Report</h3>
+
+        <p><strong>Total Views:</strong> {{ view_count }}</p>
+
+        <h4>Students Who Viewed:</h4>
+
+        {% for student in viewed_students %}
+            <p>
+                {{ student.first_name }} {{ student.last_name }}
+                ({{ student.username }})
+            </p>
+        {% empty %}
+            <p>No students have viewed this announcement.</p>
+        {% endfor %}
+
+    {% endif %}
+
+    <br>
+        <a class="btn" href="{% url 'announcement_list' %}">← Back to Announcements</a>
+    </div>
+{% endblock %}

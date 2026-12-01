@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+{% block title %}Admin Dashboard{% endblock %}
+{% block content %}
+<div class="layout">
+<aside class="sidebar">
+<h3>📣 Digital Announcement System</h3>
+<a class="active" href="{% url 'dashboard' %}">▦ &nbsp; Dashboard</a>
+<a href="{% url 'add_announcement' %}">↗ &nbsp; Add Announcement</a>
+<a href="{% url 'announcement_list' %}">▤ &nbsp; Manage Announcements</a>
+<a href="{% url 'department_list' %}">▦ &nbsp; Manage Departments</a>
+<a href="{% url 'staff_list' %}">▦ &nbsp;👥 View Staff</a>
+<a href="{% url 'student_list' %}">♟ &nbsp; View Students</a>
+<a href="{% url 'logout' %}">⇥ &nbsp; Logout</a>
+</aside>
+<section class="content-area">
+<div class="page-heading"><div><h1>{{ role|title }} Dashboard</h1><p>Welcome back, {{ user.first_name|default:user.username }}!</p></div><span class="user-chip">👤 {{ user.username }}</span></div>
+<div class="stats">
+<div class="stat blue"><span>📣</span><div>Total Announcements<strong>{{ total_announcements }}</strong></div></div>
+<div class="stat green"><span>👥</span><div>Total Departments<strong>{{ total_departments }}</strong></div></div>
+<div class="stat purple"><span>🎓</span><div>Total Students<strong>{{ total_students }}</strong></div></div>
+</div>
+<div class="panel"><div class="panel-title"><h2>Recent Announcements</h2><a href="{% url 'announcement_list' %}">View All →</a></div>
+<table><thead><tr><th>Title</th><th>Department</th><th>Priority</th><th>Date</th></tr></thead><tbody>
+{% for item in recent %}<tr><td>{{ item.title }}</td><td>{{ item.department.name }}</td><td><span class="priority {{ item.priority|lower }}">{{ item.priority }}</span></td><td>{{ item.created_at|date:"d M Y" }}</td></tr>{% empty %}<tr><td colspan="4">No announcements yet.</td></tr>{% endfor %}
+</tbody></table></div>
+</section></div>
+{% endblock %}

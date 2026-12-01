@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+{% block title %}Home{% endblock %}
+{% block content %}
+<section class="hero">
+<div class="hero-icon">🔔</div><div><h1>Welcome to<br>Digital Announcement System</h1><p>Get the latest updates from your college<br>in one place!</p></div>
+</section>
+<div class="section-heading"><span></span><h2>Quick Links</h2><span></span></div>
+<div class="quick-links">   
+<a href="{% url 'announcement_list' %}" class="quick blue">📣 <b>View Announcements</b></a>
+<a href="{% url 'department_list' %}" class="quick purple">🏛️ <b>Department Notices</b></a>
+<a href="{% url 'profile' %}" class="quick green">👤 <b>My Profile</b></a>
+</div>
+<div class="panel"><div class="panel-title"><h2>Latest Announcements</h2><a href="{% url 'announcement_list' %}">View All →</a></div>
+{% for item in announcements %}<div class="announcement-row"><div class="date-box">{{ item.created_at|date:"d" }}<small>{{ item.created_at|date:"M" }}</small></div><div class="announcement-info"><b>{{ item.title }}</b><p>Department: {{ item.department.name }} &nbsp; | &nbsp; Priority: <span class="priority {{ item.priority|lower }}">{{ item.priority }}</span></p></div><a class="btn small" href="{% url 'announcement_detail' item.pk %}">View Details →</a></div>{% empty %}<p>No announcements available.</p>{% endfor %}
+</div>
+{% endblock %}

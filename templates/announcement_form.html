@@ -1,0 +1,7 @@
+{% extends 'base.html' %}
+{% block title %}{{ page_title }}{% endblock %}
+{% block content %}
+<div class="form-panel"><h1>＋ {{ page_title }}</h1><form method="post" enctype="multipart/form-data">{% csrf_token %}
+{% for field in form %}<div class="field"><label>{{ field.label }}{% if field.field.required %} *{% endif %}</label>{{ field }}{% if field.errors %}<small class="error">{{ field.errors }}</small>{% endif %}</div>{% endfor %}
+<button class="btn">➤ Save Announcement</button> <a class="btn secondary" href="{% url 'announcement_list' %}">Cancel</a></form></div>
+{% endblock %}

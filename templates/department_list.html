@@ -1,0 +1,6 @@
+{% extends 'base.html' %}
+{% block title %}Departments{% endblock %}
+{% block content %}
+<div class="panel"><div class="panel-title"><h1>🏛️ Departments</h1>{% if user.profile.role == 'ADMIN' %}<a class="btn" href="{% url 'add_department' %}">+ Add Department</a>{% endif %}</div>
+<div class="department-grid">{% for d in departments %}<a class="department-card" href="{% url 'department_announcements' d.pk %}"><span>🏛️</span><h3>{{ d.name }}</h3><p>{{ d.announcements.count }} announcements</p></a>{% endfor %}</div></div>
+{% endblock %}

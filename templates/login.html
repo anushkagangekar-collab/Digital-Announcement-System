@@ -1,0 +1,223 @@
+
+{% extends 'base.html' %}
+
+{% block title %}Login | Digital Announcement System{% endblock %}
+
+{% block content %}
+
+<style>
+.module-login-page {
+    min-height: 85vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 35px 20px;
+    background: linear-gradient(135deg, #eaf2ff, #f5f8ff);
+}
+
+.module-login-card {
+    width: 100%;
+    max-width: 1000px;
+    min-height: 560px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    background: white;
+    border-radius: 22px;
+    overflow: hidden;
+    box-shadow: 0 15px 45px rgba(20, 50, 100, 0.13);
+}
+
+.module-login-art {
+    background: linear-gradient(145deg, #123b78, #1769aa);
+    color: white;
+    padding: 55px 45px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.module-login-art .megaphone {
+    font-size: 55px;
+    margin-bottom: 20px;
+}
+
+.module-login-art h1 {
+    font-size: 38px;
+    line-height: 1.3;
+    font-weight: 800;
+}
+
+.module-login-art p {
+    color: #e0ecff;
+    font-size: 17px;
+    margin-top: 18px;
+}
+
+.module-login-art .campus {
+    margin-top: 45px;
+    font-size: 13px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    color: #c9ddff;
+}
+
+.module-login-form {
+    padding: 50px 45px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.module-login-form h2 {
+    font-size: 32px;
+    color: #173c70;
+    text-align: center;
+    margin-bottom: 8px;
+}
+
+.module-login-form .muted {
+    text-align: center;
+    color: #718096;
+    margin-bottom: 28px;
+}
+
+.module-login-form label {
+    display: block;
+    color: #344767;
+    font-weight: 600;
+    margin: 15px 0 8px;
+}
+
+.module-login-form input {
+    width: 100%;
+    padding: 13px 15px;
+    border: 1px solid #d6deeb;
+    border-radius: 9px;
+    font-size: 15px;
+    outline: none;
+    transition: 0.3s;
+}
+
+.module-login-form input:focus {
+    border-color: #1769aa;
+    box-shadow: 0 0 0 3px rgba(23, 105, 170, 0.12);
+}
+
+.module-login-btn {
+    width: 100%;
+    padding: 14px;
+    margin-top: 25px;
+    border: none;
+    border-radius: 9px;
+    background: #1769aa;
+    color: white;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.module-login-btn:hover {
+    background: #104b80;
+    transform: translateY(-2px);
+}
+
+.demo-box {
+    margin-top: 28px;
+    padding: 16px;
+    background: #eef5ff;
+    border: 1px solid #d6e6ff;
+    border-radius: 10px;
+    color: #344767;
+    font-size: 13px;
+    line-height: 1.9;
+}
+
+.demo-box b {
+    color: #173c70;
+    font-size: 15px;
+}
+
+@media(max-width: 750px) {
+    .module-login-card {
+        grid-template-columns: 1fr;
+    }
+
+    .module-login-art {
+        padding: 35px 25px;
+    }
+
+    .module-login-form {
+        padding: 40px 25px;
+    }
+}
+</style>
+
+<div class="module-login-page">
+    <div class="module-login-card">
+
+        <section class="module-login-art">
+
+            <div class="megaphone">📣</div>
+
+            <h1>
+                Digital<br>
+                Announcement<br>
+                System
+            </h1>
+
+            <p>
+                Stay Informed... Stay Updated...
+                <br><br>
+                Access your college announcements,
+                notices and important updates in one place.
+            </p>
+
+            <div class="campus">
+                🏫 &nbsp; COLLEGE CAMPUS
+            </div>
+
+        </section>
+
+        <section class="module-login-form">
+
+            <h2>Login</h2>
+
+            <p class="muted">Access your account</p>
+
+            <form method="post">
+                {% csrf_token %}
+
+                <label>Username</label>
+                <input type="text"
+                       name="username"
+                       placeholder="Enter username"
+                       required>
+
+                <label>Password</label>
+                <input type="password"
+                       name="password"
+                       placeholder="Enter password"
+                       required>
+
+                <button type="submit" class="module-login-btn">
+                    Login →
+                </button>
+            </form>
+
+            <div class="demo-box">
+                <b>Demo Accounts</b>
+                <br>
+                Admin: admin / Admin@123
+                <br>
+                Staff: staff / Staff@123
+                <br>
+                Student: student / Student@123
+            </div>
+
+        </section>
+
+    </div>
+</div>
+
+{% endblock %}

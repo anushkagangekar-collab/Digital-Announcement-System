@@ -1,0 +1,199 @@
+
+{% extends 'base.html' %}
+
+{% block title %}Welcome | Digital Announcement System{% endblock %}
+
+{% block content %}
+
+<style>
+.welcome-wrapper {
+    min-height: 85vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 35px 20px;
+    background: linear-gradient(135deg, #eaf2ff, #f5f8ff);
+}
+
+.welcome-card {
+    width: 100%;
+    max-width: 1050px;
+    min-height: 520px;
+    display: grid;
+    grid-template-columns: 1.2fr 0.8fr;
+    background: white;
+    border-radius: 22px;
+    overflow: hidden;
+    box-shadow: 0 15px 45px rgba(20, 50, 100, 0.13);
+}
+
+.welcome-left {
+    padding: 65px 55px;
+    background: linear-gradient(145deg, #123b78, #1769aa);
+    color: white;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.welcome-logo {
+    font-size: 48px;
+    margin-bottom: 20px;
+}
+
+.welcome-left h1 {
+    font-size: 42px;
+    line-height: 1.2;
+    font-weight: 800;
+    margin-bottom: 20px;
+}
+
+.welcome-left p {
+    font-size: 17px;
+    line-height: 1.8;
+    color: #e0ecff;
+}
+
+.campus-label {
+    margin-top: 35px;
+    font-size: 13px;
+    letter-spacing: 3px;
+    font-weight: bold;
+    color: #c9ddff;
+}
+
+.welcome-right {
+    padding: 55px 40px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+
+.welcome-right h2 {
+    font-size: 32px;
+    color: #173c70;
+    margin-bottom: 12px;
+}
+
+.welcome-right p {
+    color: #718096;
+    margin-bottom: 35px;
+}
+
+.welcome-btn {
+    width: 100%;
+    max-width: 280px;
+    padding: 14px;
+    margin: 9px 0;
+    border-radius: 9px;
+    text-decoration: none;
+    font-size: 16px;
+    font-weight: 700;
+    transition: 0.3s;
+}
+
+.login-btn {
+    background: #1769aa;
+    color: white;
+}
+
+.login-btn:hover {
+    background: #104b80;
+    color: white;
+    transform: translateY(-3px);
+}
+
+.register-btn {
+    border: 2px solid #1769aa;
+    color: #1769aa;
+    background: white;
+}
+
+.register-btn:hover {
+    background: #1769aa;
+    color: white;
+    transform: translateY(-3px);
+}
+
+.welcome-footer {
+    margin-top: 35px;
+    color: #9aa5b5;
+    font-size: 12px;
+}
+
+@media(max-width: 750px) {
+    .welcome-card {
+        grid-template-columns: 1fr;
+    }
+
+    .welcome-left {
+        padding: 45px 30px;
+    }
+
+    .welcome-left h1 {
+        font-size: 34px;
+    }
+
+    .welcome-right {
+        padding: 45px 25px;
+    }
+}
+</style>
+
+<div class="welcome-wrapper">
+    <div class="welcome-card">
+
+        <section class="welcome-left">
+            <div class="welcome-logo">📢</div>
+
+            <h1>
+                Digital<br>
+                Announcement<br>
+                System
+            </h1>
+
+            <p>
+                Stay Informed... Stay Updated...
+                <br>
+                Your one-stop platform for all college
+                announcements, notices and important updates.
+            </p>
+
+            <div class="campus-label">
+                ✦ COLLEGE CAMPUS ✦
+            </div>
+        </section>
+
+        <section class="welcome-right">
+
+            <div style="font-size:45px;">👋</div>
+
+            <h2>Welcome!</h2>
+
+            <p>
+                Access your college announcements
+                anytime, anywhere.
+            </p>
+
+            <a class="welcome-btn login-btn"
+               href="{% url 'user_login' %}">
+                Login →
+            </a>
+
+            <a class="welcome-btn register-btn"
+               href="{% url 'register' %}">
+                Create Account
+            </a>
+
+            <div class="welcome-footer">
+                Digital Announcement System
+            </div>
+
+        </section>
+
+    </div>
+</div>
+
+{% endblock %}

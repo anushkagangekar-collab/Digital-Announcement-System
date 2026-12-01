@@ -1,0 +1,83 @@
+
+{% extends 'base.html' %}
+
+{% block title %}All Announcements{% endblock %}
+
+{% block content %}
+<div class="panel">
+
+    <div class="panel-title">
+        <h1>📣 All Announcements</h1>
+
+        {% if role == "ADMIN" or role == "STAFF" %}
+            <a class="btn" href="{% url 'add_announcement' %}">
+                + Add Announcement
+            </a>
+        {% endif %}
+    </div>
+
+    <form class="filter-form" method="get">
+        <input name="q" value="{{ query }}" placeholder="Search announcements...">
+
+        <select name="department">
+            <option value="">All Departments</option>
+            {% for d in departments %}
+                <option value="{{ d.id }}"
+                    {% if selected_department == d.id|stringformat:"s" %}selected{% endif %}>
+                    {{ d.name }}
+                </option>
+            {% endfor %}
+        </select>
+
+        <button class="btn">Search</button>
+    </form>
+
+    {% for item in announcements %}
+
+        <div class="announcement-row">
+
+            <div class="date-box">
+                {{ item.created_at|date:"d" }}
+                <small>{{ item.created_at|date:"M" }}</small>
+            </div>
+
+            <div class="announcement-info">
+                <b>{{ item.title }}</b>
+                <p>
+                    Department: {{ item.department.name }}
+                    &nbsp; | &nbsp;
+                    Priority:
+                    <span class="priority {{ item.priority|lower }}">
+                        {{ item.priority }}
+                    </span>
+                </p>
+            </div>
+
+            <a class="btn small" href="{% url 'announcement_detail' item.pk %}">
+                View Details →
+            </a>
+
+            {% if role == "ADMIN" or item.created_by_id == user.id and role == "STAFF" %}
+
+                <a class="text-link" href="{% url 'edit_announcement' item.pk %}">
+                    Edit
+                </a>
+
+                <form method="post" action="{% url 'delete_announcement' item.pk %}">
+                    {% csrf_token %}
+                    <button class="danger-link"
+                        onclick="return confirm('Delete this announcement?')">
+                        Delete
+                    </button>
+                </form>
+
+            {% endif %}
+
+        </div>
+
+    {% empty %}
+        <p>No announcements found.</p>
+    {% endfor %}
+
+</div>
+{% endblock %}
